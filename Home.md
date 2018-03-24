@@ -10,12 +10,15 @@ See https://github.com/holli/auto_strip_attributes/pull/27 for more info
 
 ```
 AutoStripAttributes::Config.setup do
-  set_filter :truncate => false do |value, options|
-    if !options.is_a?(Integer) && options > 0
-      raise "Expected :truncate option to be a positive integer, found #{options.inspect} instead"
-    end
-    value.to_s[0, options]
+  set_filter :truncate => false do |value|
+    length = 255
+    # value.to_s[0, options]
+    !value.blank? && value.respond_to?(:truncate) ? value.truncate(length) : value
   end
+end
+
+class Message < ActiveRecord::Base
+  auto_strip_attributes :title, truncate: true
 end
 ```
 
