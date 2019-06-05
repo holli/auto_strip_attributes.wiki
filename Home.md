@@ -56,3 +56,12 @@ AutoStripAttributes::Config.setup do
 end
 ```
 
+### Replacing Unicode "curly quotes" with standard ASCII characters
+
+```
+AutoStripAttributes::Config.setup do
+  set_filter(fix_curly_quotes: false) do |value|
+    !value.blank? && value.respond_to?(:gsub) ?  value.gsub(/[\u201c\u201d]/, '"').gsub(/[\u2018\u2019]/, '\'') : value
+  end
+end
+```
