@@ -65,3 +65,13 @@ AutoStripAttributes::Config.setup do
   end
 end
 ```
+
+### Force input to lowercase
+
+```
+AutoStripAttributes::Config.setup do
+  set_filter(force_downcase: false) do |value|
+    !value.blank? && value.respond_to?(:downcase) && value =~ /[[:upper:]]/ ? value.downcase : value
+  end
+end
+```
